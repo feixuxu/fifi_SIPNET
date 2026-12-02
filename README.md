@@ -3,9 +3,9 @@
 Active-subspace MCMC for calibrating the SIPNET land surface model, compared against full MCMC.
 Built on [arob5/lsm-active-subspace](https://github.com/arob5/lsm-active-subspace).
 
-## The question
+## Goals
 
-Calibrating SIPNET means finding which parameter values are consistent with the Harvard Forest
+Calibrating SIPNET: we are finding which parameter values are consistent with the Harvard Forest
 flux data. MCMC does this, but needs many thousands of model runs. The data only inform a few
 *combinations* of parameters, so this project:
 
@@ -29,19 +29,3 @@ per method.
 
 With 7 active directions out of 14, active-subspace MCMC is the most accurate at a fixed budget.
 Next step: the same comparison on real SIPNET (`harvard_forest_small`, 10 parameters).
-
-## Running the notebook
-
-The notebook uses the `lsmas` package from `lsm-active-subspace`, which needs to be cloned next to
-this repository:
-
-```bash
-git clone https://github.com/arob5/lsm-active-subspace.git
-git clone https://github.com/feixuxu/fifi_SIPNET.git
-cd fifi_SIPNET
-uv init --python 3.12 --bare
-uv add --editable ../lsm-active-subspace jupyterlab ipykernel
-uv run jupyter lab progress_toy_active_subspace.ipynb
-```
-
-A full run takes about 10 minutes. The saved outputs are already in the notebook.
