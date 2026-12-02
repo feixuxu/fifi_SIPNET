@@ -3,7 +3,7 @@
 Active-subspace MCMC for calibrating the SIPNET land surface model, compared against full MCMC.
 Built on [arob5/lsm-active-subspace](https://github.com/arob5/lsm-active-subspace).
 
-## Goals
+## Question
 
 Calibrating SIPNET: we are finding which parameter values are consistent with the Harvard Forest
 flux data. MCMC does this, but needs many thousands of model runs. The data only inform a few
@@ -28,4 +28,7 @@ per method.
 | Full MCMC, same budget | 6,600 | 0.49 |
 
 With 7 active directions out of 14, active-subspace MCMC is the most accurate at a fixed budget.
-Next step: the same comparison on real SIPNET (`harvard_forest_small`, 10 parameters).
+
+## Current next steps...
+
+The same comparison on real SIPNET (`harvard_forest_small`, 10 parameters).
