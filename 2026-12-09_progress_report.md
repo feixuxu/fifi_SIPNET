@@ -50,7 +50,7 @@ Run with [`run_sipnet_comparison.py`](run_sipnet_comparison.py) on 2026-12-08 (s
 - **Most active parameters:** photosynthetic capacity, then half-saturation light,
   leaf-on growth, soil water-holding capacity, respiration share and soil respiration flux
 
-![Mean marginal W1 for each method, toy vs real SIPNET](figures/toy_vs_sipnet_results.png)
+![Mean marginal W1 for each method, toy vs real SIPNET](figures/toy_vs_sipnet_2seeds.png)
 
 Active-subspace MCMC is the most accurate on both problems. Full MCMC and EKI alone swap places:
 full MCMC does better on real SIPNET (10 parameters to explore instead of 14, with the same budget),

@@ -1,4 +1,4 @@
-"""Draw figures/toy_vs_sipnet_results.png: toy means (3 seeds) and one bar per real-SIPNET seed in results/.
+"""Draw figures/toy_vs_sipnet_<N>seeds.png (N = number of real-SIPNET seeds; a new name per update so GitHub never shows a stale copy): toy means (3 seeds) and one bar per real-SIPNET seed in results/.
 
 Run from this folder: uv run --project ../lsm-active-subspace python make_figure_toy_vs_sipnet.py
 """
@@ -31,4 +31,4 @@ for s in ("top","right"): ax.spines[s].set_visible(False)
 for s in ("left","bottom"): ax.spines[s].set_color("#cccccc")
 ax.yaxis.grid(True, color="#eeeeee"); ax.set_axisbelow(True); ax.tick_params(length=0)
 ax.legend(frameon=False, fontsize=9, loc="upper right")
-fig.tight_layout(); fig.savefig("figures/toy_vs_sipnet_results.png", facecolor="white")
+fig.tight_layout(); fig.savefig(f"figures/toy_vs_sipnet_{len(seeds)}seeds.png", facecolor="white")
