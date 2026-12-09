@@ -53,14 +53,12 @@ Active-subspace MCMC is the most accurate on both problems.
 
 **Mean marginal W1.** For each parameter, the 1-Wasserstein ("earth mover's") distance between the
 method's histogram and the reference's, divided by the reference's standard deviation for that
-parameter, then averaged over the parameters. It is 0 for identical distributions and picks up any
-mismatch in center, width or shape; 0.1 means off by about a tenth of the true uncertainty. About
-0.04 is the floor that finite samples give even for a perfect method.
+parameter, then averaged over the parameters. 0 for identical distributions, picks up any
+mismatch in center, width or shape; 0.1 means off by about a tenth of the true uncertainty.
 
 **90% interval coverage.** For each parameter, take the method's central 90% interval (its 5th to
 95th percentile) and count the share of the reference's draws that fall inside it; average over the
-parameters. The ideal is 0.90. Below 0.90 means overconfident (intervals too narrow or off-center);
-above means too cautious (intervals too wide).
+parameters. The ideal is 0.90. Below 0.90 means overconfident, above means too cautious.
 
 **Number of active directions (rank).** The smallest number of directions whose discarded
 eigenvalues sum to at most ½. On SIPNET (seed 1) the eigenvalues were 35.7, 7.0, 5.8, 1.8, 0.99, 0.26,
