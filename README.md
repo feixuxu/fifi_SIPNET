@@ -29,6 +29,31 @@ per method.
 
 With 7 active directions out of 14, active-subspace MCMC is the most accurate at a fixed budget.
 
-## Current next steps...
+### Real SIPNET (`harvard_forest_small`, 10 parameters), seed 1
 
-The same comparison on real SIPNET (`harvard_forest_small`, 10 parameters).
+Run with [`run_sipnet_comparison.py`](run_sipnet_comparison.py) on 2026-12-08; scored against the
+stored MCMC reference posterior. Results are in [`results/`](results/) (`METHOD_1.npz`).
+
+| Method | SIPNET runs | Time | Mean marginal W1 (lower is better) | 90% interval coverage |
+|---|---|---|---|---|
+| Active-subspace MCMC | 6,604 | 43 min | **0.117** | 0.90 |
+| Full MCMC, same budget | 6,604 | 43 min | 0.275 | 0.84 |
+| EKI alone | 600 | 4 min | 0.391 | 0.86 |
+
+- **The toy result holds on real SIPNET:** at the same budget, active-subspace MCMC is about 2.4×
+  closer to the reference than full MCMC, and its 90% intervals have the right coverage.
+- **6 active directions out of 10** (chosen by the repo's rank rule). They capture 99.7% of the
+  reference posterior's information; the largest principal angle to the reference subspace is 15°.
+- **Most active parameters:** photosynthetic capacity (by far), then half-saturation light,
+  leaf-on growth, soil water-holding capacity, respiration share and soil respiration flux —
+  the uptake, water and respiration groups of the repo's design 03.
+- **Caveat:** one seed so far.
+
+## Next steps
+
+1. Seeds 2 and 3 of the real-SIPNET comparison, to confirm the seed-1 result.
+2. Budget sweep: error against number of SIPNET runs for each method.
+3. Better subspace estimation (e.g. a quadratic fit pooling the EKI runs, in progress), and how
+   many directions to keep.
+4. Separate the error sources: MCMC on the reference subspace at the same budget.
+5. All 46 parameters (`harvard_forest`), once the 10-parameter results are solid.
