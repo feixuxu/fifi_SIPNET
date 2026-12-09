@@ -49,6 +49,14 @@ stored MCMC reference posterior. Results are in [`results/`](results/) (`METHOD_
   the uptake, water and respiration groups of the repo's design 03.
 - **Caveat:** one seed so far.
 
+![Mean marginal W1 for each method, toy vs real SIPNET](figures/toy_vs_sipnet_w1.png)
+
+Active-subspace MCMC is the most accurate on both problems. Full MCMC and EKI alone swap places:
+full MCMC does better on real SIPNET (10 parameters to explore instead of 14, with the same budget),
+and EKI alone does worse (real SIPNET is more nonlinear than the toy). Drawn by
+[`make_figure_toy_vs_sipnet.py`](make_figure_toy_vs_sipnet.py); toy bars are means over 3 seeds,
+SIPNET bars one seed.
+
 ### How the scores and the rank are defined
 
 **Mean marginal W1.** For each parameter, the 1-Wasserstein ("earth mover's") distance between the
