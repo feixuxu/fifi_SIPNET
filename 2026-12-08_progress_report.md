@@ -42,12 +42,33 @@ stored MCMC reference posterior. Results are in [`results/`](results/) (`METHOD_
 
 - **The toy result holds on real SIPNET:** at the same budget, active-subspace MCMC is about 2.4×
   closer to the reference than full MCMC, and its 90% intervals have the right coverage.
-- **6 active directions out of 10** (chosen by the repo's rank rule). They capture 99.7% of the
-  reference posterior's information; the largest principal angle to the reference subspace is 15°.
+- **6 active directions out of 10** (chosen by the repo's rank rule, below). They capture 99.7% of
+  the reference posterior's information; the largest principal angle to the reference subspace is 15°.
 - **Most active parameters:** photosynthetic capacity (by far), then half-saturation light,
   leaf-on growth, soil water-holding capacity, respiration share and soil respiration flux —
   the uptake, water and respiration groups of the repo's design 03.
 - **Caveat:** one seed so far.
+
+### How the scores and the rank are defined
+
+**Mean marginal W1.** For each parameter, the 1-Wasserstein ("earth mover's") distance between the
+method's histogram and the reference's, divided by the reference's standard deviation for that
+parameter, then averaged over the parameters. It is 0 for identical distributions and picks up any
+mismatch in center, width or shape; 0.1 means off by about a tenth of the true uncertainty. About
+0.04 is the floor that finite samples give even for a perfect method.
+
+**90% interval coverage.** For each parameter, take the method's central 90% interval (its 5th to
+95th percentile) and count the share of the reference's draws that fall inside it; average over the
+parameters. The ideal is 0.90. Below 0.90 means overconfident (intervals too narrow or off-center);
+above means too cautious (intervals too wide).
+
+**Number of active directions (rank).** The smallest number of directions whose discarded
+eigenvalues sum to at most ½. On SIPNET the eigenvalues were 35.7, 7.0, 5.8, 1.8, 0.99, 0.26,
+0.23, 0.08, 0.04, 0.03: keeping 6 discards 0.38, keeping 5 would discard 0.64, so the rule keeps 6.
+The rule comes from theory: Zahm et al. (2022) bound the error (in KL divergence) from ignoring
+directions by about half the sum of the discarded eigenvalues, so capping the discarded sum caps how
+wrong the reduced problem can be. Caveat: the repo's design 03 notes that the estimated eigenvalues
+come out about 40% low, so the rule may keep slightly too few directions.
 
 ## Next steps
 
