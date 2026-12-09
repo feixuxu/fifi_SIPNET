@@ -55,8 +55,8 @@ Run with [`run_sipnet_comparison.py`](run_sipnet_comparison.py) on 2026-12-08 (s
 Active-subspace MCMC is the most accurate on both problems. Full MCMC and EKI alone swap places:
 full MCMC does better on real SIPNET (10 parameters to explore instead of 14, with the same budget),
 and EKI alone does worse (real SIPNET is more nonlinear than the toy). Drawn by
-[`make_figure_toy_vs_sipnet.py`](make_figure_toy_vs_sipnet.py); toy bars are means over 3 seeds,
-SIPNET bars means over the seeds in `results/`.
+[`make_figure_toy_vs_sipnet.py`](make_figure_toy_vs_sipnet.py); toy bars are means over 3 seeds;
+real SIPNET has one bar per seed (seed 1 red, seed 2 green and hatched).
 
 ### How the scores and the rank are defined
 
