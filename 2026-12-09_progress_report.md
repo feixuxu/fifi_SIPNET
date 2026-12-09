@@ -33,11 +33,11 @@ Run with [`run_sipnet_comparison.py`](run_sipnet_comparison.py) on 2026-12-08 (s
 2026-12-09 (seed 2); scored against the stored MCMC reference posterior. Results are in
 [`results/`](results/) (`METHOD_SEED.npz`).
 
-| Method | SIPNET runs (seed 1 / 2) | Time (seed 1 / 2) | Mean marginal W1, seed 1 / seed 2 | Mean marginal W1, mean (lower is better) | 90% interval coverage, seed 1 / seed 2 |
-|---|---|---|---|---|---|
-| Active-subspace MCMC | 6,604 / 6,704 | 43 / 46 min | 0.117 / 0.120 | **0.119** | 0.90 / 0.91 |
-| Full MCMC, same budget | 6,604 / 6,604 | 43 / 45 min | 0.275 / 0.300 | 0.288 | 0.84 / 0.90 |
-| EKI alone | 600 / 700 | 4 / 7 min | 0.391 / 0.315 | 0.353 | 0.86 / 0.88 |
+| Method | SIPNET runs, seed 1 | SIPNET runs, seed 2 | Time, seed 1 | Time, seed 2 | Mean marginal W1, seed 1 | Mean marginal W1, seed 2 | Mean marginal W1, average of seeds (lower is better) | 90% interval coverage, seed 1 | 90% interval coverage, seed 2 |
+|---|---|---|---|---|---|---|---|---|---|
+| Active-subspace MCMC | 6,604 | 6,704 | 43 min | 46 min | 0.117 | 0.120 | **0.119** | 0.90 | 0.91 |
+| Full MCMC, same budget | 6,604 | 6,604 | 43 min | 45 min | 0.275 | 0.300 | 0.288 | 0.84 | 0.90 |
+| EKI alone | 600 | 700 | 4 min | 7 min | 0.391 | 0.315 | 0.353 | 0.86 | 0.88 |
 
 - **The toy problem results are consistent with results using real SIPNET (2 seeds done):** at the
   same budget, active-subspace MCMC is about 2.4× closer to the reference than full MCMC, and its 90%
