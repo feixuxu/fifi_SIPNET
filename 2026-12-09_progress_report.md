@@ -16,8 +16,7 @@ flux data. This project:
 ## Progress so far
 
 [`2026-12-02_toy_progress.ipynb`](2026-12-02_toy_progress.ipynb):
-the toy problem (a simplified SIPNET, 14 parameters, real Harvard Forest data), 3 seeds
-per method.
+toy problem (simplified SIPNET, 14 parameters, Harvard Forest data), 3 seeds per method.
 
 | Method | Model runs | Mean marginal W1 vs reference (lower is better) |
 |---|---|---|
@@ -25,7 +24,7 @@ per method.
 | EKI alone | 600 | 0.27 |
 | Full MCMC, same budget | 6,600 | 0.49 |
 
-With 7 active directions out of 14, active-subspace MCMC is the most accurate at a fixed budget.
+With 7/14 active directions, active-subspace MCMC is the most accurate at a fixed budget.
 
 ### Real SIPNET (`harvard_forest_small`, 10 parameters), seeds 1 and 2
 
@@ -39,24 +38,16 @@ Run with [`run_sipnet_comparison.py`](run_sipnet_comparison.py) on 2026-12-08 (s
 | Full MCMC, same budget | 6,604 | 6,604 | 43 min | 45 min | 0.275 | 0.300 | 0.288 | 0.84 | 0.90 |
 | EKI alone | 600 | 700 | 4 min | 7 min | 0.391 | 0.315 | 0.353 | 0.86 | 0.88 |
 
-- **The toy problem results are consistent with results using real SIPNET (2 seeds done):** at the
-  same budget, active-subspace MCMC is about 2.4× closer to the reference than full MCMC, and its 90%
-  intervals have the right coverage on both seeds. It is also the most consistent method: its score
-  moved by 0.003 between seeds.
-- **6/10 directions on both seeds** (chosen by the rank rule in Andrew's repo). They capture 99.7%
-  (seed 1) and 99.5% (seed 2) of the information that the reference's best 6 directions capture;
-  the largest principal angle between them is 15° (seed 1) and 48° (seed 2). The larger angle is in
-  the sixth, weakest direction, which is why the captured information barely changes.
+- **The toy problem results are consistent with results using real SIPNET (2 seeds done):** with the
+  same budget, aAS MCMC is 2.4× closer to the reference than full MCMC, and its 90%
+  intervals have the right coverage on both seeds.
+- **6/10 directions on both seeds** (chosen by the rank rule in Andrew's repo).
 - **Most active parameters:** photosynthetic capacity, then half-saturation light,
   leaf-on growth, soil water-holding capacity, respiration share and soil respiration flux
 
 ![Mean marginal W1 for each method, toy vs real SIPNET](figures/toy_vs_sipnet_2seeds.png)
 
-Active-subspace MCMC is the most accurate on both problems. Full MCMC and EKI alone swap places:
-full MCMC does better on real SIPNET (10 parameters to explore instead of 14, with the same budget),
-and EKI alone does worse (real SIPNET is more nonlinear than the toy). Drawn by
-[`make_figure_toy_vs_sipnet.py`](make_figure_toy_vs_sipnet.py); toy bars are means over 3 seeds;
-real SIPNET has one bar per seed (seed 1 red, seed 2 green and hatched).
+Active-subspace MCMC is the most accurate on both problems.
 
 ### How the scores and the rank are defined
 
