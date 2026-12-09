@@ -80,8 +80,6 @@ wrong the reduced problem can be.
 
 ## Next steps
 1. Seed 3 of the real-SIPNET comparison.
-2. Budget sweep: error against number of SIPNET runs for each method.
-3. Better subspace estimation (e.g. a quadratic fit pooling the EKI runs, in progress), and how
-   many directions to keep.
-4. Separate the error sources: MCMC on the reference subspace at the same budget.
-5. All 46 parameters (`harvard_forest`), once the 10-parameter results are solid.
+2. Better subspace estimation (a quadratic fit)
+3. All 46 parameters (`harvard_forest`), once the 10-parameter results are solid.
+4. Changing budget, or changing the number of preserved parameters
