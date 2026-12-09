@@ -41,12 +41,12 @@ stored MCMC reference posterior. Results are in [`results/`](results/) (`METHOD_
 - **The toy problem results are consistent with results using real SIPNET (1 seed done):** at the same budget,
   active-subspace MCMC is about 2.4× closer to the reference than full MCMC, and its 90% intervals
   have the right coverage.
-- **6/10 directions** (chosen by the Andrew's repo's rank rule). They capture 99.7% of the information
-  of the reference posterior (using reference posterior's best 6 directions);
-  the largest principal angle to the reference subspace is 15°.
+- **6/10 directions** (chosen by the rank rule in Andrew's repo). They capture 99.7% of the
+  information that the reference's best 6 directions capture; the largest principal angle
+  between them is 15°.
 - **Most active parameters:** photosynthetic capacity, then half-saturation light,
   leaf-on growth, soil water-holding capacity, respiration share and soil respiration flux
-  
+
 ![Mean marginal W1 for each method, toy vs real SIPNET](figures/toy_vs_sipnet_w1.png)
 
 Active-subspace MCMC is the most accurate on both problems. Full MCMC and EKI alone swap places:
