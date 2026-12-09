@@ -1,6 +1,6 @@
 # fifi_SIPNET
 
-Active-subspace MCMC for calibrating the SIPNET land surface model, compared against full MCMC.
+Active-subspace MCMC for calibrating the SIPNET, compared against full MCMC.
 Built on [arob5/lsm-active-subspace](https://github.com/arob5/lsm-active-subspace).
 
 ## Question
@@ -8,7 +8,7 @@ Built on [arob5/lsm-active-subspace](https://github.com/arob5/lsm-active-subspac
 Calibrating SIPNET: finding which parameter values are consistent with the Harvard Forest
 flux data. This project:
 
-1. runs **EKI** (ensemble Kalman inversion), a cheap gradient-free method, to find the active subspace,
+1. runs **EKI** (ensemble Kalman inversion), a gradient-free method, to find the active subspace,
 2. runs **MCMC in select directions**,
 3. compares the result with a reference posterior using full MCMC, with **EKI alone**, and with **full MCMC on
    the same budget** of model runs.
