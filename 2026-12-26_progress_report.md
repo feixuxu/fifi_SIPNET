@@ -13,7 +13,7 @@ flux data. This project:
 3. compares the result with a reference posterior using full MCMC, with **EKI alone**, and with **full MCMC on
    the same budget** of model runs.
 
-## Progress so far
+## Progress
 
 [`2026-12-02_toy_progress.ipynb`](2026-12-02_toy_progress.ipynb):
 toy problem (simplified SIPNET, 14 parameters, Harvard Forest data), 3 seeds per method.
@@ -38,17 +38,13 @@ Results are in [`results/`](results/) (`METHOD_SEED.npz`).
 | Full MCMC, same budget | 6,604 | 6,604 | 6,604 | 43 min | 45 min | 47 min | 0.275 | 0.300 | 0.297 | 0.290 | 0.013 | 0.84 | 0.90 | 0.89 |
 | EKI alone | 600 | 700 | 700 | 4 min | 7 min | 7 min | 0.391 | 0.315 | 0.306 | 0.338 | 0.047 | 0.86 | 0.88 | 0.88 |
 
-- **The toy problem results are consistent with results using real SIPNET (3 seeds done):** with the
-  same budget, AS MCMC is 2.3× closer to the reference than full MCMC, and its 90%
-  intervals have the right coverage on all three seeds. Its worst seed (0.142) is still better than
-  full MCMC's best (0.275).
-- **6/10 directions on all three seeds** (chosen by the rank rule in Andrew's repo).
-- **Most active parameters:** photosynthetic capacity, then half-saturation light,
+- **The toy problem results are consistent with results using real SIPNET (3 seeds):** with the
+  same budget.
+- **6/10 directions on all three seeds**
+- **Most active parameters:** photosynthetic capacity, half-saturation light,
   leaf-on growth, soil water-holding capacity, respiration share and soil respiration flux
 
 ![Mean marginal W1 for each method, toy vs real SIPNET](figures/toy_vs_sipnet_3seeds.png)
-
-Active-subspace MCMC is the most accurate on both problems.
 
 ### How the scores and the rank are defined
 
@@ -69,6 +65,6 @@ directions by about half the sum of the discarded eigenvalues, so capping the di
 wrong the reduced problem can be.
 
 ## Next steps
-1. Better subspace estimation (a quadratic fit)
-2. All 46 parameters (`harvard_forest`), once the 10-parameter results are solid.
+1. Better subspace estimation (quadratic)
+2. All 46 parameters (`harvard_forest`)
 3. Changing budget, or changing the number of preserved parameters
